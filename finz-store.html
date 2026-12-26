@@ -1,0 +1,3022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finz Store - Jual Akun Game Mobile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Outfit:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* ===================== TOKEN WARNA ===================== */
+:root {
+  color-scheme: light;
+  --bg: #f3f0ff;
+  --bg-2: #e8e2ff;
+  --surface: #ffffff;
+  --text: #1c1242;
+  --muted: #5d548a;
+  --line: #d5ccfa;
+  --violet: #6c3bff;
+  --pink: #e0257a;
+  --cyan: #007f9e;
+  --gold: #ffc53d;
+  --on-accent: #ffffff;
+  --on-gold: #2b1a00;
+  --shadow: 0 18px 40px rgba(60, 30, 160, 0.18);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #130c33;
+    --bg-2: #1b1245;
+    --surface: #231856;
+    --text: #f4f1ff;
+    --muted: #b3a9e0;
+    --line: #3b2c82;
+    --violet: #7d52ff;
+    --pink: #ff4d9d;
+    --cyan: #35e0ff;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* ===================== DASAR ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Outfit', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+h1,
+h2,
+h3 {
+  font-family: 'Lilita One', 'Arial Black', sans-serif;
+  font-weight: 400;
+  line-height: 1.12;
+}
+h2 {
+  font-size: clamp(30px, 5vw, 46px);
+  margin-bottom: 8px;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  border: 0;
+  background: none;
+}
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 3px;
+}
+.wrap {
+  width: min(1120px, 92%);
+  margin: 0 auto;
+}
+section {
+  padding: 76px 0;
+  position: relative;
+  z-index: 1;
+}
+.sub {
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 34px;
+}
+
+/* ===================== LOADER ===================== */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--bg);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 22px;
+  transition: opacity 0.5s, visibility 0.5s;
+}
+#loader.done {
+  opacity: 0;
+  visibility: hidden;
+}
+.cube {
+  width: 62px;
+  height: 62px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  animation: cube 1.1s ease-in-out infinite;
+}
+@keyframes cube {
+  0% {
+    transform: rotate(0) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(0.6);
+    border-radius: 50%;
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+.bar {
+  width: 190px;
+  height: 8px;
+  border-radius: 8px;
+  background: var(--line);
+  overflow: hidden;
+}
+.bar span {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  animation: load 1.3s forwards;
+}
+@keyframes load {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* ===================== LATAR ===================== */
+#particles {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+#progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  width: 0;
+  z-index: 60;
+  background: linear-gradient(90deg, var(--cyan), var(--pink), var(--gold));
+}
+
+/* ===================== NAVBAR ===================== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  transition: box-shadow 0.3s;
+}
+header.scrolled {
+  box-shadow: var(--shadow);
+}
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+  gap: 14px;
+}
+.logo {
+  font-family: 'Lilita One', sans-serif;
+  font-size: 27px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.logo i {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--gold), var(--pink));
+  transform: rotate(45deg);
+  animation: pulse 2.4s infinite;
+}
+@keyframes pulse {
+  50% {
+    transform: rotate(45deg) scale(0.8);
+  }
+}
+.links {
+  display: flex;
+  gap: 26px;
+  font-weight: 500;
+}
+.links a {
+  position: relative;
+}
+.links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 3px;
+  background: var(--pink);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.25s;
+}
+.links a:hover::after {
+  transform: scaleX(1);
+}
+.nav-right {
+  display: flex;
+  gap: 10px;
+}
+.icon-btn {
+  padding: 9px 16px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  font-weight: 700;
+}
+.badge {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 6px;
+  border-radius: 20px;
+  background: var(--pink);
+  color: var(--on-accent);
+  font-size: 13px;
+  text-align: center;
+}
+.badge.bump {
+  animation: bump 0.45s;
+}
+@keyframes bump {
+  50% {
+    transform: scale(1.7);
+  }
+}
+#menuBtn {
+  display: none;
+}
+
+/* ===================== TOMBOL ===================== */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 14px;
+  font-weight: 800;
+  background: var(--violet);
+  color: var(--on-accent);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+  transition: transform 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 0 rgba(0, 0, 0, 0.28);
+}
+.btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.28);
+}
+.btn.gold {
+  background: var(--gold);
+  color: var(--on-gold);
+}
+.btn.ghost {
+  background: var(--surface);
+  color: var(--text);
+}
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+@keyframes ripple {
+  to {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ===================== HERO ===================== */
+.hero {
+  padding-top: 56px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 40px;
+  align-items: center;
+}
+.hero h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  margin-bottom: 18px;
+}
+.typing {
+  display: block;
+  min-height: 1.2em;
+  color: var(--pink);
+}
+.typing::after {
+  content: '|';
+  animation: blink 0.8s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.hero p {
+  font-size: 18px;
+  color: var(--muted);
+  max-width: 500px;
+  margin-bottom: 30px;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* ===================== KARTU HOLOGRAM ===================== */
+.stage {
+  perspective: 900px;
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+  position: relative;
+}
+.ring {
+  position: absolute;
+  width: 390px;
+  max-width: 96%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 3px dashed var(--line);
+  animation: spin 24s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.holo {
+  width: 270px;
+  height: 375px;
+  border-radius: 26px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+  box-shadow: var(--shadow);
+  transform-style: preserve-3d;
+  transition: transform 0.15s ease-out;
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    translate: 0 -16px;
+  }
+}
+.holo::before {
+  content: '';
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  animation: shine 3.2s ease-in-out infinite;
+}
+@keyframes shine {
+  from {
+    transform: translateX(-60%);
+  }
+  to {
+    transform: translateX(60%);
+  }
+}
+.holo > * {
+  position: relative;
+}
+.holo .emblem {
+  font-size: 118px;
+  text-align: center;
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.4));
+  transform: translateZ(40px);
+}
+.holo h3 {
+  font-size: 28px;
+}
+.holo.flip {
+  animation: flip 0.7s ease;
+}
+@keyframes flip {
+  50% {
+    transform: rotateY(90deg);
+  }
+}
+
+/* ===================== TEKS BERJALAN ===================== */
+.marquee {
+  background: var(--gold);
+  color: var(--on-gold);
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 800;
+  padding: 12px 0;
+  transform: rotate(-1.5deg) scale(1.03);
+  position: relative;
+  z-index: 2;
+}
+.marquee div {
+  display: inline-block;
+  animation: run 22s linear infinite;
+}
+.marquee span {
+  margin: 0 26px;
+}
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ===================== STATISTIK ===================== */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  text-align: center;
+}
+.stat b {
+  display: block;
+  font-family: 'Lilita One', sans-serif;
+  font-weight: 400;
+  font-size: clamp(30px, 6vw, 58px);
+  color: var(--cyan);
+}
+.stat span {
+  color: var(--muted);
+}
+
+/* ===================== FILTER ===================== */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.toolbar input,
+.toolbar select {
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+}
+.toolbar input {
+  flex: 1;
+  min-width: 200px;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+.chip {
+  padding: 8px 18px;
+  border-radius: 40px;
+  border: 2px solid var(--line);
+  font-weight: 700;
+  transition: transform 0.2s, background 0.2s;
+}
+.chip:hover {
+  transform: scale(1.07);
+}
+.chip.active {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--on-accent);
+}
+
+/* ===================== PRODUK ===================== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 22px;
+  overflow: hidden;
+  animation: pop 0.5s backwards;
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7) translateY(30px);
+  }
+}
+.card:hover {
+  border-color: var(--pink);
+  box-shadow: var(--shadow);
+}
+.art {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  font-size: 74px;
+  position: relative;
+  overflow: hidden;
+}
+.art span {
+  transition: transform 0.3s;
+}
+.card:hover .art span {
+  transform: scale(1.3) rotate(-10deg);
+}
+.rarity {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: var(--on-gold);
+}
+.card-body {
+  padding: 18px;
+}
+.card-body h3 {
+  font-size: 21px;
+  margin-bottom: 4px;
+}
+.meta {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 46px;
+}
+.price {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--pink);
+  margin: 10px 0 14px;
+}
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+.card-actions .btn {
+  flex: 1;
+  padding: 10px;
+  font-size: 14px;
+}
+.empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 50px;
+  color: var(--muted);
+}
+
+/* ===================== GACHA VOUCHER ===================== */
+.gacha {
+  background: var(--bg-2);
+  text-align: center;
+}
+.gacha .sub {
+  margin-inline: auto;
+}
+.chest {
+  font-size: 130px;
+  line-height: 1.3;
+  display: inline-block;
+}
+.chest.shake {
+  animation: shake 0.18s linear infinite;
+}
+@keyframes shake {
+  25% {
+    transform: rotate(-14deg) scale(1.05);
+  }
+  75% {
+    transform: rotate(14deg) scale(1.1);
+  }
+}
+#prize {
+  min-height: 40px;
+  font-size: 22px;
+  font-weight: 800;
+  margin: 8px 0 18px;
+}
+
+/* ===================== LANGKAH ===================== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  counter-reset: step;
+}
+.step {
+  counter-increment: step;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 20px;
+  padding: 24px;
+}
+.step::before {
+  content: counter(step);
+  font-family: 'Lilita One', sans-serif;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--violet);
+  color: var(--on-accent);
+  font-size: 22px;
+  margin-bottom: 14px;
+}
+.step p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+/* ===================== FAQ ===================== */
+.faq {
+  max-width: 760px;
+}
+.q {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  margin-bottom: 12px;
+}
+.q button {
+  width: 100%;
+  text-align: left;
+  padding: 18px 20px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.q button i {
+  font-style: normal;
+  transition: transform 0.3s;
+}
+.q.open button i {
+  transform: rotate(45deg);
+}
+.answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+  color: var(--muted);
+}
+.answer p {
+  padding: 0 20px 18px;
+}
+
+/* ===================== MODAL & KERANJANG ===================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 4, 30, 0.7);
+  z-index: 70;
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.3s;
+}
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: min(440px, 92%);
+  max-height: 88vh;
+  overflow: auto;
+  background: var(--surface);
+  border-radius: 26px;
+  z-index: 80;
+  transform: translate(-50%, -50%) scale(0.6);
+  opacity: 0;
+  visibility: hidden;
+  transition: 0.35s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.modal.show {
+  transform: translate(-50%, -50%) scale(1);
+  opacity: 1;
+  visibility: visible;
+}
+.modal .art {
+  height: 190px;
+}
+.modal .card-body ul {
+  margin: 12px 0 12px 20px;
+}
+.close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--surface);
+  font-size: 22px;
+}
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(390px, 100%);
+  background: var(--surface);
+  z-index: 80;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(105%);
+  transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.drawer.show {
+  transform: translateX(0);
+}
+#cartList {
+  flex: 1;
+  overflow: auto;
+  margin: 50px 0 16px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  animation: slide 0.3s;
+}
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+}
+.item .thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+.item div:nth-child(2) {
+  flex: 1;
+}
+.remove {
+  color: var(--pink);
+  font-weight: 700;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+/* ===================== EFEK ===================== */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 95;
+  background: var(--text);
+  color: var(--bg);
+  padding: 13px 22px;
+  border-radius: 14px;
+  font-weight: 700;
+  width: max-content;
+  max-width: 90%;
+  transform: translate(-50%, 160%);
+  opacity: 0;
+  transition: 0.35s;
+}
+.toast.show {
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+.fly {
+  position: fixed;
+  z-index: 90;
+  font-size: 46px;
+  pointer-events: none;
+  transition: all 0.75s cubic-bezier(0.5, -0.4, 0.7, 1);
+}
+.confetti {
+  position: fixed;
+  top: -14px;
+  width: 10px;
+  height: 16px;
+  z-index: 96;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to {
+    transform: translateY(108vh) rotate(720deg);
+  }
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 36px 0;
+  text-align: center;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================== RESPONSIF ===================== */
+@media (max-width: 820px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+  #menuBtn {
+    display: block;
+  }
+  .links {
+    position: absolute;
+    top: 70px;
+    left: 0;
+    right: 0;
+    background: var(--surface);
+    flex-direction: column;
+    padding: 20px;
+    display: none;
+  }
+  .links.open {
+    display: flex;
+  }
+}
+@media (max-width: 500px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .logo {
+    font-size: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ===================== TEMA MANUAL ===================== */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f0ff;
+  --bg-2: #e8e2ff;
+  --surface: #ffffff;
+  --text: #1c1242;
+  --muted: #5d548a;
+  --line: #d5ccfa;
+  --violet: #6c3bff;
+  --pink: #e0257a;
+  --cyan: #007f9e;
+  --shadow: 0 18px 40px rgba(60, 30, 160, 0.18);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #130c33;
+  --bg-2: #1b1245;
+  --surface: #231856;
+  --text: #f4f1ff;
+  --muted: #b3a9e0;
+  --line: #3b2c82;
+  --violet: #7d52ff;
+  --pink: #ff4d9d;
+  --cyan: #35e0ff;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+}
+
+/* ===================== AURORA & KURSOR ===================== */
+.aurora {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.aurora span {
+  position: absolute;
+  width: 46vmax;
+  height: 46vmax;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.22;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(1) {
+  background: var(--violet);
+  top: -15%;
+  left: -10%;
+}
+.aurora span:nth-child(2) {
+  background: var(--pink);
+  top: 30%;
+  right: -20%;
+  animation-delay: -6s;
+}
+.aurora span:nth-child(3) {
+  background: var(--cyan);
+  bottom: -25%;
+  left: 20%;
+  animation-delay: -12s;
+}
+@keyframes drift {
+  50% {
+    transform: translate(12vw, 8vh) scale(1.25);
+  }
+  100% {
+    transform: translate(-8vw, 14vh) scale(0.85);
+  }
+}
+.spark {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--gold);
+  pointer-events: none;
+  z-index: 94;
+  animation: spark 0.6s ease-out forwards;
+}
+@keyframes spark {
+  to {
+    transform: translateY(24px) rotate(200deg) scale(0);
+    opacity: 0;
+  }
+}
+
+/* ===================== CAROUSEL 3D ===================== */
+.showcase {
+  text-align: center;
+  overflow: hidden;
+}
+.showcase .sub {
+  margin-inline: auto;
+}
+.carousel {
+  height: 320px;
+  perspective: 1100px;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.carousel:active {
+  cursor: grabbing;
+}
+.rotor {
+  position: relative;
+  width: 180px;
+  height: 260px;
+  margin: 24px auto;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.slide3d {
+  position: absolute;
+  inset: 0;
+  border-radius: 22px;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 14px;
+  border: 3px solid rgba(255, 255, 255, 0.35);
+  backface-visibility: hidden;
+  -webkit-box-reflect: below 8px linear-gradient(transparent 70%, rgba(0, 0, 0, 0.25));
+}
+.slide3d b {
+  font-size: 72px;
+  font-weight: 400;
+}
+.carousel-nav {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+/* ===================== WISHLIST & BANDINGKAN ===================== */
+.heart {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  font-size: 22px;
+  z-index: 2;
+}
+.heart.on {
+  color: #ff4d9d;
+  background: #fff;
+  animation: beat 0.5s;
+}
+@keyframes beat {
+  40% {
+    transform: scale(1.4);
+  }
+}
+.compare-toggle {
+  display: block;
+  width: 100%;
+  margin-top: 14px;
+  font-weight: 700;
+  color: var(--cyan);
+}
+.compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 18px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  width: max-content;
+  max-width: 94%;
+  transform: translate(-50%, 180%);
+  transition: transform 0.35s;
+}
+.compare-bar.show {
+  transform: translate(-50%, 0);
+}
+.modal.wide {
+  width: min(760px, 94%);
+}
+.table-wrap {
+  overflow-x: auto;
+  padding: 56px 16px 20px;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.table-wrap th,
+.table-wrap td {
+  padding: 10px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+  min-width: 120px;
+}
+.best {
+  color: var(--cyan);
+  font-weight: 800;
+}
+.range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.range input {
+  flex: 1;
+  min-width: 180px;
+  accent-color: var(--pink);
+}
+
+/* ===================== PANEL UMUM ===================== */
+.panel {
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 26px;
+  padding: clamp(20px, 4vw, 38px);
+  max-width: 720px;
+  box-shadow: var(--shadow);
+}
+.meter {
+  height: 12px;
+  border-radius: 12px;
+  background: var(--line);
+  overflow: hidden;
+  margin: 14px 0 22px;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--cyan), var(--pink));
+  transition: width 0.4s;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 18px;
+}
+.option {
+  padding: 18px;
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  font-weight: 700;
+  text-align: left;
+  animation: pop 0.35s backwards;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.option:hover {
+  border-color: var(--pink);
+  transform: translateY(-4px);
+}
+
+/* ===================== MINI GAME ===================== */
+.arena {
+  position: relative;
+  height: 340px;
+  border-radius: 22px;
+  border: 3px dashed var(--line);
+  background: var(--bg-2);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.gem {
+  position: absolute;
+  width: 58px;
+  height: 58px;
+  font-size: 40px;
+  animation: gem 0.3s;
+}
+@keyframes gem {
+  from {
+    transform: scale(0) rotate(-180deg);
+  }
+}
+.hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+.float-score {
+  position: absolute;
+  font-weight: 800;
+  color: var(--cyan);
+  pointer-events: none;
+  animation: rise 0.7s forwards;
+}
+@keyframes rise {
+  to {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
+}
+
+/* ===================== TAB PANDUAN ===================== */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 10px 18px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  font-weight: 700;
+}
+.tab[aria-selected="true"] {
+  background: var(--violet);
+  border-color: var(--violet);
+  color: var(--on-accent);
+}
+.guide {
+  animation: slide 0.35s;
+}
+.guide ul {
+  margin-left: 20px;
+}
+.guide li {
+  margin-bottom: 10px;
+}
+
+/* ===================== CHECKLIST & FORM ===================== */
+.check {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+}
+.check input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  accent-color: var(--violet);
+}
+.check input:checked + span {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+}
+.field.full {
+  grid-column: 1 / -1;
+}
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--bg);
+  border: 2px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 14px;
+}
+.field input.bad,
+.field textarea.bad {
+  border-color: var(--pink);
+  animation: shake-x 0.35s;
+}
+@keyframes shake-x {
+  25% {
+    transform: translateX(-8px);
+  }
+  75% {
+    transform: translateX(8px);
+  }
+}
+#fireworks {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 93;
+}
+.to-top {
+  position: fixed;
+  right: 18px;
+  bottom: 88px;
+  width: 50px;
+  height: 50px;
+  border-radius: 16px;
+  background: var(--violet);
+  color: #fff;
+  font-size: 24px;
+  z-index: 45;
+  transform: scale(0);
+  transition: transform 0.25s;
+}
+.to-top.show {
+  transform: scale(1);
+}
+@media (max-width: 600px) {
+  .options,
+  .fields {
+    grid-template-columns: 1fr;
+  }
+  .links {
+    z-index: 5;
+  }
+  nav .icon-btn {
+    padding: 7px 9px;
+  }
+  .nav-right {
+    gap: 5px;
+  }
+}
+
+/* ===================== GAME KARTU MEMORI ===================== */
+.memory {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0;
+  perspective: 800px;
+}
+.tile {
+  position: relative;
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transition: transform 0.4s;
+}
+.tile span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 16px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  font-size: clamp(24px, 8vw, 44px);
+}
+.tile .front {
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  color: #fff;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+}
+.tile .rear {
+  background: var(--bg-2);
+  border: 3px solid var(--gold);
+  transform: rotateY(180deg);
+}
+.tile:hover {
+  translate: 0 -4px;
+}
+.tile.flipped {
+  transform: rotateY(180deg);
+}
+.tile.matched .rear {
+  border-color: var(--cyan);
+  animation: glow 0.9s ease;
+}
+@keyframes glow {
+  50% {
+    box-shadow: 0 0 28px var(--cyan);
+  }
+}
+
+/* ===================== GRAFIK HARGA ===================== */
+.chart {
+  display: grid;
+  gap: 20px;
+}
+.chart-row {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+.chart-row strong {
+  font-size: 15px;
+}
+.track {
+  height: 30px;
+  border-radius: 10px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.fill {
+  height: 100%;
+  width: 0;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--violet), var(--cyan));
+  transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chart-row small {
+  grid-column: 2;
+  color: var(--muted);
+  margin-top: -12px;
+}
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+/* ===================== KAMUS ===================== */
+.glossary-search {
+  width: 100%;
+  max-width: 420px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface);
+  margin-bottom: 22px;
+}
+.terms {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+.term {
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  animation: pop 0.4s backwards;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.term:hover {
+  border-color: var(--cyan);
+  transform: rotate(-1deg) translateY(-4px);
+}
+.term p {
+  color: var(--muted);
+  font-size: 15px;
+}
+@media (max-width: 500px) {
+  .chart-row {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .chart-row small {
+    grid-column: 1;
+    margin-top: 0;
+  }
+}
+
+/* ===================== PERBAIKAN LAYAR KECIL ===================== */
+html,
+body {
+  overflow-x: clip;
+}
+.hero,
+.showcase {
+  overflow: hidden;
+}
+
+/* ===================== TERAKHIR DILIHAT ===================== */
+.recent {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 8px 2px 18px;
+  scroll-snap-type: x mandatory;
+}
+.recent-card {
+  flex: 0 0 190px;
+  scroll-snap-align: start;
+  border-radius: 20px;
+  padding: 18px;
+  color: #fff;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+  animation: slide 0.4s;
+  transition: transform 0.2s;
+}
+.recent-card:hover {
+  transform: translateY(-6px) rotate(-2deg);
+}
+.recent-card b {
+  display: block;
+  font-size: 48px;
+  font-weight: 400;
+}
+.recent-card strong {
+  display: block;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+}
+.recent-card::after {
+  content: '';
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  top: -40px;
+  right: -40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.recent-empty {
+  color: var(--muted);
+}
+.recent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===================== JUDUL MUNCUL ===================== */
+h2 {
+  position: relative;
+  display: inline-block;
+}
+h2::after {
+  content: '';
+  display: block;
+  height: 6px;
+  width: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--pink), var(--gold));
+  transition: width 0.7s ease;
+}
+h2.seen::after {
+  width: 70%;
+}
+h2 + .sub {
+  margin-top: 6px;
+}
+
+/* ===================== MODE CETAK ===================== */
+@media print {
+  header,
+  .aurora,
+  #particles,
+  #fireworks,
+  #loader,
+  .marquee,
+  .compare-bar,
+  .to-top,
+  .drawer,
+  .modal,
+  .overlay {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .card {
+    break-inside: avoid;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="cube"></div>
+  <div class="bar"><span></span></div>
+  <p>Membuka gudang akun...</p>
+</div>
+<div id="progress"></div>
+<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="fireworks"></canvas>
+<canvas id="particles"></canvas>
+
+<header id="header">
+  <nav class="wrap">
+    <a href="#home" class="logo"><i></i>Finz Store</a>
+    <div class="links" id="links">
+      <a href="#katalog">Katalog</a>
+      <a href="#gacha">Gacha voucher</a>
+      <a href="#cara">Cara beli</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-right">
+      <button class="icon-btn" id="soundBtn" aria-label="Suara">🔇</button>
+      <button class="icon-btn" id="themeBtn" aria-label="Ganti tema">🌓</button>
+      <button class="icon-btn" id="cartBtn">🛒<span class="badge" id="cartCount">0</span></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Langsung main pakai akun <span class="typing" id="typing"></span></h1>
+        <p>Pilih akun incaranmu, lihat detail isinya, lalu pesan lewat WhatsApp. Tidak perlu grinding dari nol.</p>
+        <div class="hero-actions">
+          <a href="#katalog" class="btn gold">Lihat katalog</a>
+          <a href="#gacha" class="btn ghost">Buka peti voucher</a>
+        </div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="ring"></div>
+        <div class="holo" id="holo">
+          <h3 id="holoGame"></h3>
+          <div class="emblem" id="holoIcon"></div>
+          <div>
+            <strong id="holoName"></strong>
+            <div id="holoPrice"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="marquee"></div></div>
+
+  <section>
+    <div class="wrap stats">
+      <div class="stat"><b data-count="24">0</b><span>akun di katalog</span></div>
+      <div class="stat"><b data-count="4">0</b><span>pilihan game</span></div>
+      <div class="stat"><b data-count="10">0</b><span>persen voucher maksimal</span></div>
+    </div>
+  </section>
+
+  <section class="showcase" id="showcase">
+    <div class="wrap">
+      <h2>Panggung akun sultan</h2>
+      <p class="sub">Geser atau tekan tombol untuk memutar. Ketuk kartu depan untuk lihat detail.</p>
+      <div class="carousel" id="carousel">
+        <div class="rotor" id="rotor"></div>
+      </div>
+      <div class="carousel-nav">
+        <button class="btn ghost" id="prev">Sebelumnya</button>
+        <button class="btn" id="next">Berikutnya</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="kuis">
+    <div class="wrap">
+      <h2>Cari akun yang cocok</h2>
+      <p class="sub">Jawab tiga pertanyaan, kami pilihkan dari katalog.</p>
+      <div class="panel">
+        <div class="meter"><span id="quizMeter"></span></div>
+        <div id="quizBox"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <div class="wrap">
+      <h2>Tangkap permata</h2>
+      <p class="sub">Game santai 20 detik. Ketuk permata sebanyak mungkin, hindari bom.</p>
+      <div class="panel">
+        <div class="hud">
+          <span>Skor: <span id="score">0</span></span>
+          <span>Waktu: <span id="time">20</span></span>
+          <span>Rekor: <span id="best">0</span></span>
+        </div>
+        <div class="arena" id="arena">
+          <button class="btn gold" id="startGame">Mulai main</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="memori">
+    <div class="wrap">
+      <h2>Kartu memori</h2>
+      <p class="sub">Cari semua pasangan dengan langkah sesedikit mungkin.</p>
+      <div class="panel">
+        <div class="hud">
+          <span>Langkah: <span id="moves">0</span></span>
+          <span>Pasangan: <span id="pairs">0</span>/8</span>
+        </div>
+        <div class="memory" id="memory"></div>
+        <button class="btn" id="shuffle">Acak ulang</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="grafik">
+    <div class="wrap">
+      <h2>Kisaran harga</h2>
+      <p class="sub">Dihitung otomatis dari stok di katalog.</p>
+      <div class="panel">
+        <div class="switch" id="chartSwitch">
+          <button class="chip active" data-metric="average">Rata-rata</button>
+          <button class="chip" data-metric="lowest">Termurah</button>
+          <button class="chip" data-metric="highest">Termahal</button>
+        </div>
+        <div class="chart" id="chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kamus">
+    <div class="wrap">
+      <h2>Kamus jual beli akun</h2>
+      <p class="sub">Istilah yang sering muncul di chat.</p>
+      <input class="glossary-search" id="termSearch" type="search" placeholder="Cari istilah..." aria-label="Cari istilah">
+      <div class="terms" id="terms"></div>
+    </div>
+  </section>
+
+  <section id="panduan">
+    <div class="wrap">
+      <h2>Cek sebelum beli</h2>
+      <p class="sub">Hal yang perlu ditanyakan untuk tiap game.</p>
+      <div class="panel">
+        <div class="tabs" id="tabs" role="tablist"></div>
+        <div id="guide" role="tabpanel"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="aman">
+    <div class="wrap">
+      <h2>Checklist amankan akun</h2>
+      <p class="sub">Centang satu per satu setelah akun kamu terima.</p>
+      <div class="panel">
+        <div class="meter"><span id="safeMeter"></span></div>
+        <div id="checklist"></div>
+        <p id="safeStatus" aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="titip">
+    <div class="wrap">
+      <h2>Titip jual akunmu</h2>
+      <p class="sub">Isi data singkat, lalu kirim lewat WhatsApp. Jangan pernah tulis password di sini.</p>
+      <div class="panel">
+        <div class="fields">
+          <label class="field">Nama kamu<input id="sellName" autocomplete="name"></label>
+          <label class="field">Game
+            <select id="sellGame">
+              <option>Mobile Legends</option>
+              <option>Free Fire</option>
+              <option>PUBG Mobile</option>
+              <option>Genshin Impact</option>
+            </select>
+          </label>
+          <label class="field">Harga yang diminta (Rp)<input id="sellPrice" type="number" min="10000" inputmode="numeric"></label>
+          <label class="field">Rank atau level<input id="sellRank"></label>
+          <label class="field full">Isi akun<textarea id="sellInfo" rows="4" placeholder="Contoh: 60 hero, 30 skin"></textarea></label>
+        </div>
+        <p><br></p>
+        <button class="btn" id="sellSend">Kirim lewat WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="katalog">
+    <div class="wrap">
+      <h2>Katalog akun</h2>
+      <p class="sub">Cari, saring, dan urutkan sesuai budget kamu.</p>
+      <div class="toolbar">
+        <input type="search" id="search" placeholder="Cari nama akun atau skin..." aria-label="Cari akun">
+        <select id="sort" aria-label="Urutkan">
+          <option value="default">Urutan awal</option>
+          <option value="low">Harga termurah</option>
+          <option value="high">Harga termahal</option>
+        </select>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="range">
+        <label for="price">Harga maksimal: <strong id="priceLabel">Rp1.500.000</strong></label>
+        <input type="range" id="price" min="45000" max="1500000" step="5000" value="1500000">
+        <button class="chip" id="wishFilter">♥ Wishlist saya</button>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section id="terakhir">
+    <div class="wrap">
+      <h2>Terakhir kamu lihat</h2>
+      <p class="sub">Akun yang detailnya baru kamu buka.</p>
+      <div class="recent" id="recent"></div>
+      <div class="recent-actions">
+        <button class="btn" id="randomPick">Pilihkan akun acak</button>
+        <button class="btn ghost" id="clearRecent">Hapus riwayat</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="gacha" id="gacha">
+    <div class="wrap">
+      <h2>Peti voucher</h2>
+      <p class="sub">Buka sekali dan dapatkan potongan 3%, 5%, atau 10% untuk pesananmu.</p>
+      <div class="chest" id="chest">🎁</div>
+      <div id="prize" aria-live="polite"></div>
+      <button class="btn gold" id="openChest">Buka peti</button>
+    </div>
+  </section>
+
+  <section id="cara">
+    <div class="wrap">
+      <h2>Cara beli</h2>
+      <p class="sub">Empat langkah dari pilih akun sampai login.</p>
+      <div class="steps">
+        <div class="step"><h3>Pilih akun</h3><p>Cek detail hero, skin, dan rank di katalog.</p></div>
+        <div class="step"><h3>Pesan</h3><p>Masukkan keranjang lalu kirim pesanan lewat WhatsApp.</p></div>
+        <div class="step"><h3>Bayar via rekber</h3><p>Uang ditahan pihak ketiga tepercaya sampai akun diterima.</p></div>
+        <div class="step"><h3>Amankan akun</h3><p>Ganti email, password, dan cabut semua perangkat lama.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap faq">
+      <h2>Pertanyaan umum</h2>
+      <p class="sub">Baca dulu sebelum checkout.</p>
+      <div id="faqList"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Finz Store</strong></p>
+    <p>Toko independen, tidak berafiliasi dengan penerbit game mana pun.</p>
+  </div>
+</footer>
+
+<div class="compare-bar" id="compareBar">
+  <strong id="compareText"></strong>
+  <button class="btn" id="compareOpen">Bandingkan</button>
+  <button class="remove" id="compareClear">Batal</button>
+</div>
+<button class="to-top" id="toTop" aria-label="Kembali ke atas">↑</button>
+
+<div class="overlay" id="overlay"></div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Detail akun">
+  <button class="close" data-close aria-label="Tutup">×</button>
+  <div id="modalContent"></div>
+</div>
+
+<aside class="drawer" id="drawer" aria-label="Keranjang">
+  <button class="close" data-close aria-label="Tutup">×</button>
+  <h2>Keranjang</h2>
+  <div id="cartList"></div>
+  <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+  <button class="btn" id="checkout">Pesan lewat WhatsApp</button>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ===================== PENGATURAN: GANTI DI SINI ===================== */
+const NOMOR_WA = '6281234567890'; // ganti dengan nomor WhatsApp kamu
+
+/* ===================== DATA CONTOH: GANTI DENGAN STOK ASLI ===================== */
+const accounts = [
+  {
+    id: 1,
+    game: 'Mobile Legends',
+    name: 'Sultan Kolektor',
+    icon: '👑',
+    price: 850000,
+    rarity: 'Legendary',
+    colors: ['#6c3bff', '#e0257a'],
+    details: ['120 hero', '210 skin', 'Rank Mythic']
+  },
+  {
+    id: 2,
+    game: 'Mobile Legends',
+    name: 'Pejuang Mythic',
+    icon: '⚔️',
+    price: 325000,
+    rarity: 'Epic',
+    colors: ['#1f4fd8', '#22b8cf'],
+    details: ['85 hero', '64 skin', 'Rank Mythic']
+  },
+  {
+    id: 3,
+    game: 'Mobile Legends',
+    name: 'Starter Hemat',
+    icon: '🛡️',
+    price: 95000,
+    rarity: 'Rare',
+    colors: ['#0f766e', '#4ade80'],
+    details: ['40 hero', '18 skin', 'Rank Epic']
+  },
+  {
+    id: 4,
+    game: 'Free Fire',
+    name: 'Api Abadi',
+    icon: '🔥',
+    price: 600000,
+    rarity: 'Legendary',
+    colors: ['#c2410c', '#f59e0b'],
+    details: ['Level 70', '40 bundle', '12 skin senjata upgrade']
+  },
+  {
+    id: 5,
+    game: 'Free Fire',
+    name: 'Booyah Squad',
+    icon: '🎯',
+    price: 210000,
+    rarity: 'Epic',
+    colors: ['#be123c', '#fb7185'],
+    details: ['Level 58', '19 bundle', '5 skin senjata upgrade']
+  },
+  {
+    id: 6,
+    game: 'Free Fire',
+    name: 'Rookie Gesit',
+    icon: '⚡',
+    price: 75000,
+    rarity: 'Rare',
+    colors: ['#7c3aed', '#38bdf8'],
+    details: ['Level 40', '7 bundle', '1 skin senjata upgrade']
+  },
+  {
+    id: 7,
+    game: 'PUBG Mobile',
+    name: 'Conqueror Elite',
+    icon: '🪂',
+    price: 1200000,
+    rarity: 'Legendary',
+    colors: ['#854d0e', '#eab308'],
+    details: ['Level 75', '3 set mythic', '6 skin senjata upgrade']
+  },
+  {
+    id: 8,
+    game: 'PUBG Mobile',
+    name: 'Ace Hunter',
+    icon: '🔫',
+    price: 450000,
+    rarity: 'Epic',
+    colors: ['#334155', '#0ea5e9'],
+    details: ['Level 66', '1 set mythic', 'Rank Ace']
+  },
+  {
+    id: 9,
+    game: 'PUBG Mobile',
+    name: 'Chicken Dinner',
+    icon: '🍗',
+    price: 150000,
+    rarity: 'Rare',
+    colors: ['#b45309', '#fdba74'],
+    details: ['Level 45', '12 outfit', 'Rank Diamond']
+  },
+  {
+    id: 10,
+    game: 'Genshin Impact',
+    name: 'Archon Lengkap',
+    icon: '🌟',
+    price: 1500000,
+    rarity: 'Legendary',
+    colors: ['#4338ca', '#a78bfa'],
+    details: ['AR 60', '24 karakter bintang 5', '10 senjata bintang 5']
+  },
+  {
+    id: 11,
+    game: 'Genshin Impact',
+    name: 'Petualang Teyvat',
+    icon: '🗺️',
+    price: 400000,
+    rarity: 'Epic',
+    colors: ['#047857', '#67e8f9'],
+    details: ['AR 55', '9 karakter bintang 5', '4 senjata bintang 5']
+  },
+  {
+    id: 12,
+    game: 'Genshin Impact',
+    name: 'Reroll Hoki',
+    icon: '🍀',
+    price: 60000,
+    rarity: 'Rare',
+    colors: ['#a21caf', '#f472b6'],
+    details: ['AR 10', '2 karakter bintang 5', 'Siap dimainkan']
+  }
+];
+
+const faqs = [
+  ['Apakah jual beli akun aman?', 'Ada risikonya. Sebagian besar penerbit game melarang jual beli akun, sehingga akun bisa diblokir. Gunakan rekber dan pahami risiko ini sebelum membeli.'],
+  ['Bagaimana kalau akun ditarik pemilik lama?', 'Sepakati garansi dan lama garansinya dengan penjual sebelum membayar. Segera ganti semua data login.'],
+  ['Metode pembayaran apa saja?', 'Metode pembayaran dibicarakan lewat WhatsApp setelah pesanan masuk.'],
+  ['Apakah voucher bisa dipakai berkali-kali?', 'Satu voucher berlaku untuk satu pesanan.']
+];
+
+/* ===================== STOK CONTOH TAMBAHAN ===================== */
+const extraStock = [
+  ['Mobile Legends', 'Raja Assassin', '🗡️', 540000, 'Epic', ['#581c87', '#c084fc'], ['98 hero', '110 skin', 'Rank Mythic Honor']],
+  ['Mobile Legends', 'Mage Penguasa', '🔮', 275000, 'Epic', ['#1e3a8a', '#818cf8'], ['72 hero', '55 skin', 'Rank Legend']],
+  ['Mobile Legends', 'Tank Baja', '🐢', 130000, 'Rare', ['#14532d', '#86efac'], ['51 hero', '26 skin', 'Rank Legend']],
+  ['Free Fire', 'Sniper Senyap', '🦅', 340000, 'Epic', ['#7c2d12', '#fdba74'], ['Level 63', '24 bundle', '6 skin senjata upgrade']],
+  ['Free Fire', 'Naga Merah', '🐉', 920000, 'Legendary', ['#991b1b', '#f97316'], ['Level 76', '55 bundle', '17 skin senjata upgrade']],
+  ['Free Fire', 'Pemula Ceria', '🎈', 45000, 'Rare', ['#0e7490', '#a5f3fc'], ['Level 28', '4 bundle', 'Siap push rank']],
+  ['PUBG Mobile', 'Serigala Malam', '🐺', 780000, 'Legendary', ['#111827', '#6366f1'], ['Level 72', '2 set mythic', 'Rank Ace Master']],
+  ['PUBG Mobile', 'Penembak Jitu', '🏹', 280000, 'Epic', ['#365314', '#a3e635'], ['Level 57', '30 outfit', 'Rank Crown']],
+  ['PUBG Mobile', 'Anak Baru', '🎒', 80000, 'Rare', ['#075985', '#7dd3fc'], ['Level 32', '6 outfit', 'Rank Platinum']],
+  ['Genshin Impact', 'Dewa Elemen', '🌋', 990000, 'Legendary', ['#9a3412', '#facc15'], ['AR 59', '17 karakter bintang 5', '7 senjata bintang 5']],
+  ['Genshin Impact', 'Penjaga Angin', '🍃', 260000, 'Epic', ['#115e59', '#5eead4'], ['AR 45', '6 karakter bintang 5', '2 senjata bintang 5']],
+  ['Genshin Impact', 'Bintang Pertama', '🌙', 110000, 'Rare', ['#312e81', '#93c5fd'], ['AR 30', '3 karakter bintang 5', '1 senjata bintang 5']]
+];
+extraStock.forEach(([game, name, icon, price, rarity, colors, details]) => {
+  accounts.push({ id: accounts.length + 1, game, name, icon, price, rarity, colors, details });
+});
+
+let wishlist = new Set();
+let compare = new Set();
+let maxPrice = 1500000;
+let onlyWish = false;
+let soundOn = false;
+let audio;
+
+/* ===================== SUARA ===================== */
+function beep(frequency = 520, length = 0.08, type = 'square') {
+  if (!soundOn) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+  gain.gain.setValueAtTime(0.05, audio.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + length);
+  oscillator.connect(gain).connect(audio.destination);
+  oscillator.start();
+  oscillator.stop(audio.currentTime + length);
+}
+function melody(notes) {
+  notes.forEach((note, index) => setTimeout(() => beep(note, 0.15, 'triangle'), index * 110));
+}
+
+/* ===================== BANTUAN ===================== */
+const $ = selector => document.querySelector(selector);
+const $$ = selector => document.querySelectorAll(selector);
+const rupiah = number => 'Rp' + number.toLocaleString('id-ID');
+const gradient = colors => `linear-gradient(145deg, ${colors[0]}, ${colors[1]})`;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let cart = [];
+let activeGame = 'Semua';
+let voucher = 0;
+let toastTimer;
+
+function toast(message) {
+  const box = $('#toast');
+  box.textContent = message;
+  box.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => box.classList.remove('show'), 2400);
+}
+
+/* ===================== LOADER ===================== */
+setTimeout(() => $('#loader').classList.add('done'), 1400);
+
+/* ===================== FILTER & KATALOG ===================== */
+function renderChips() {
+  const games = ['Semua', ...new Set(accounts.map(item => item.game))];
+  $('#chips').innerHTML = games
+    .map(game => `<button class="chip ${game === activeGame ? 'active' : ''}" data-game="${game}">${game}</button>`)
+    .join('');
+}
+
+function getFiltered() {
+  const keyword = $('#search').value.trim().toLowerCase();
+  const order = $('#sort').value;
+  const result = accounts.filter(item => {
+    const matchGame = activeGame === 'Semua' || item.game === activeGame;
+    const text = [item.name, item.game, ...item.details].join(' ').toLowerCase();
+    const matchPrice = item.price <= maxPrice;
+    const matchWish = !onlyWish || wishlist.has(item.id);
+    return matchGame && matchPrice && matchWish && text.includes(keyword);
+  });
+  if (order === 'low') result.sort((a, b) => a.price - b.price);
+  if (order === 'high') result.sort((a, b) => b.price - a.price);
+  return result;
+}
+
+function renderGrid() {
+  const list = getFiltered();
+  if (!list.length) {
+    $('#grid').innerHTML = '<div class="empty">Akun tidak ditemukan. Coba kata kunci lain atau pilih "Semua".</div>';
+    return;
+  }
+  $('#grid').innerHTML = list.map((item, index) => `
+    <article class="card" style="animation-delay:${index * 0.06}s">
+      <div class="art" style="background:${gradient(item.colors)}">
+        <div class="rarity">${item.rarity}</div>
+        <span>${item.icon}</span>
+        <button class="heart ${wishlist.has(item.id) ? 'on' : ''}" data-wish="${item.id}" aria-label="Wishlist">♥</button>
+      </div>
+      <div class="card-body">
+        <h3>${item.name}</h3>
+        <p class="meta">${item.game}<br>${item.details[0]}, ${item.details[1]}</p>
+        <div class="price">${rupiah(item.price)}</div>
+        <div class="card-actions">
+          <button class="btn ghost" data-detail="${item.id}">Detail</button>
+          <button class="btn" data-add="${item.id}">+ Keranjang</button>
+        </div>
+        <button class="compare-toggle" data-compare="${item.id}">${compare.has(item.id) ? '✓ Dipilih' : 'Bandingkan'}</button>
+      </div>
+    </article>
+  `).join('');
+}
+
+$('#chips').addEventListener('click', event => {
+  const chip = event.target.closest('[data-game]');
+  if (!chip) return;
+  activeGame = chip.dataset.game;
+  renderChips();
+  renderGrid();
+});
+$('#search').addEventListener('input', renderGrid);
+$('#sort').addEventListener('change', renderGrid);
+
+/* ===================== MODAL ===================== */
+function openModal(id) {
+  const item = accounts.find(account => account.id === id);
+  $('#modalContent').innerHTML = `
+    <div class="art" style="background:${gradient(item.colors)}"><span>${item.icon}</span></div>
+    <div class="card-body">
+      <h3>${item.name}</h3>
+      <p>${item.game}, ${item.rarity}</p>
+      <ul>${item.details.map(detail => `<li>${detail}</li>`).join('')}</ul>
+      <div class="price">${rupiah(item.price)}</div>
+      <div class="card-actions"><button class="btn" data-add="${item.id}">+ Keranjang</button></div>
+    </div>
+  `;
+  $('#modal').classList.add('show');
+  $('#overlay').classList.add('show');
+}
+
+function closeAll() {
+  ['#modal', '#drawer', '#overlay'].forEach(id => $(id).classList.remove('show'));
+}
+
+$('#overlay').addEventListener('click', closeAll);
+$$('[data-close]').forEach(button => button.addEventListener('click', closeAll));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeAll();
+});
+
+/* ===================== KERANJANG ===================== */
+function flyToCart(source, icon) {
+  if (reduceMotion) return;
+  const start = source.getBoundingClientRect();
+  const end = $('#cartBtn').getBoundingClientRect();
+  const element = document.createElement('div');
+  element.className = 'fly';
+  element.textContent = icon;
+  element.style.left = start.left + 'px';
+  element.style.top = start.top + 'px';
+  document.body.appendChild(element);
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    element.style.left = end.left + 'px';
+    element.style.top = end.top + 'px';
+    element.style.transform = 'scale(0.3) rotate(360deg)';
+    element.style.opacity = '0.3';
+  }));
+  setTimeout(() => element.remove(), 800);
+}
+
+function addToCart(id, source) {
+  const item = accounts.find(account => account.id === id);
+  // Setiap akun hanya ada satu, jadi tidak boleh dobel
+  if (cart.includes(item)) {
+    toast('Akun ini sudah ada di keranjang');
+    return;
+  }
+  cart.push(item);
+  flyToCart(source, item.icon);
+  renderCart();
+  const badge = $('#cartCount');
+  badge.classList.remove('bump');
+  void badge.offsetWidth;
+  badge.classList.add('bump');
+  toast(item.name + ' masuk keranjang');
+}
+
+function getTotal() {
+  const subtotal = cart.reduce((sum, item) => sum + item.price, 0);
+  return Math.round(subtotal * (1 - voucher / 100));
+}
+
+function renderCart() {
+  $('#cartCount').textContent = cart.length;
+  $('#total').textContent = rupiah(getTotal()) + (voucher ? ` (-${voucher}%)` : '');
+  $('#cartList').innerHTML = cart.length
+    ? cart.map(item => `
+      <div class="item">
+        <div class="thumb" style="background:${gradient(item.colors)}">${item.icon}</div>
+        <div><strong>${item.name}</strong><br>${rupiah(item.price)}</div>
+        <button class="remove" data-remove="${item.id}">Hapus</button>
+      </div>
+    `).join('')
+    : '<p>Keranjang masih kosong. Pilih akun dari katalog.</p>';
+}
+
+document.addEventListener('click', event => {
+  const add = event.target.closest('[data-add]');
+  const detail = event.target.closest('[data-detail]');
+  const remove = event.target.closest('[data-remove]');
+  if (add) addToCart(Number(add.dataset.add), add);
+  if (detail) openModal(Number(detail.dataset.detail));
+  if (remove) {
+    cart = cart.filter(item => item.id !== Number(remove.dataset.remove));
+    renderCart();
+  }
+});
+
+$('#cartBtn').addEventListener('click', () => {
+  $('#drawer').classList.add('show');
+  $('#overlay').classList.add('show');
+});
+
+$('#checkout').addEventListener('click', () => {
+  if (!cart.length) {
+    toast('Isi keranjang dulu sebelum memesan');
+    return;
+  }
+  const lines = cart.map(item => `- ${item.name} (${item.game}) ${rupiah(item.price)}`);
+  const message = [
+    'Halo Finz Store, saya mau pesan:',
+    ...lines,
+    voucher ? `Voucher: ${voucher}%` : '',
+    `Total: ${rupiah(getTotal())}`
+  ].filter(Boolean).join('\n');
+  window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(message)}`, '_blank');
+});
+
+/* ===================== PETI VOUCHER ===================== */
+function confetti() {
+  if (reduceMotion) return;
+  const colors = ['#ffc53d', '#ff4d9d', '#35e0ff', '#7d52ff', '#4ade80'];
+  for (let i = 0; i < 110; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti';
+    piece.style.left = Math.random() * 100 + 'vw';
+    piece.style.background = colors[i % colors.length];
+    piece.style.animationDuration = 1.8 + Math.random() * 2 + 's';
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+$('#openChest').addEventListener('click', () => {
+  const button = $('#openChest');
+  const chest = $('#chest');
+  button.disabled = true;
+  chest.classList.add('shake');
+  $('#prize').textContent = 'Membuka...';
+  setTimeout(() => {
+    const roll = Math.random();
+    voucher = roll < 0.6 ? 3 : roll < 0.9 ? 5 : 10;
+    chest.classList.remove('shake');
+    chest.textContent = '💎';
+    $('#prize').textContent = `Kamu dapat voucher ${voucher}%!`;
+    button.textContent = 'Voucher terpasang';
+    renderCart();
+    confetti();
+  }, 1600);
+});
+
+/* ===================== FAQ ===================== */
+$('#faqList').innerHTML = faqs.map(([question, answer]) => `
+  <div class="q">
+    <button aria-expanded="false">${question}<i>+</i></button>
+    <div class="answer"><p>${answer}</p></div>
+  </div>
+`).join('');
+
+$$('.q button').forEach(button => {
+  button.addEventListener('click', () => {
+    const box = button.parentElement;
+    const answer = box.querySelector('.answer');
+    const isOpen = box.classList.toggle('open');
+    answer.style.maxHeight = isOpen ? answer.scrollHeight + 'px' : '0';
+    button.setAttribute('aria-expanded', isOpen);
+  });
+});
+
+/* ===================== KARTU HOLOGRAM ===================== */
+const featured = accounts.filter(item => item.rarity === 'Legendary');
+let featuredIndex = 0;
+
+function showFeatured() {
+  const item = featured[featuredIndex];
+  $('#holo').style.background = gradient(item.colors);
+  $('#holoGame').textContent = item.game;
+  $('#holoIcon').textContent = item.icon;
+  $('#holoName').textContent = item.name;
+  $('#holoPrice').textContent = rupiah(item.price);
+}
+
+setInterval(() => {
+  if (reduceMotion) return;
+  const card = $('#holo');
+  card.classList.add('flip');
+  setTimeout(() => {
+    featuredIndex = (featuredIndex + 1) % featured.length;
+    showFeatured();
+  }, 350);
+  setTimeout(() => card.classList.remove('flip'), 700);
+}, 3800);
+
+$('#stage').addEventListener('pointermove', event => {
+  const box = $('#stage').getBoundingClientRect();
+  const x = (event.clientX - box.left) / box.width - 0.5;
+  const y = (event.clientY - box.top) / box.height - 0.5;
+  $('#holo').style.transform = `rotateY(${x * 30}deg) rotateX(${y * -30}deg)`;
+});
+$('#stage').addEventListener('pointerleave', () => {
+  $('#holo').style.transform = '';
+});
+
+/* ===================== EFEK KETIK ===================== */
+const words = ['Mobile Legends', 'Free Fire', 'PUBG Mobile', 'Genshin Impact'];
+let wordIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function type() {
+  const word = words[wordIndex];
+  charIndex += deleting ? -1 : 1;
+  $('#typing').textContent = word.slice(0, charIndex);
+  let delay = deleting ? 45 : 90;
+  if (!deleting && charIndex === word.length) {
+    deleting = true;
+    delay = 1400;
+  } else if (deleting && charIndex === 0) {
+    deleting = false;
+    wordIndex = (wordIndex + 1) % words.length;
+    delay = 300;
+  }
+  setTimeout(type, delay);
+}
+
+/* ===================== TEKS BERJALAN ===================== */
+const slogans = ['🔥 Akun sultan', '⚔️ Rank Mythic', '💎 Skin langka', '🎁 Voucher sampai 10%', '🛡️ Bisa rekber'];
+const strip = slogans.map(text => `<span>${text}</span>`).join('');
+$('#marquee').innerHTML = strip.repeat(6);
+
+/* ===================== ANGKA BERHITUNG ===================== */
+function countUp(element) {
+  const target = Number(element.dataset.count);
+  const startTime = performance.now();
+  function step(now) {
+    const progress = Math.min((now - startTime) / 1300, 1);
+    element.textContent = Math.round(target * (1 - Math.pow(1 - progress, 3)));
+    if (progress < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    countUp(entry.target);
+    observer.unobserve(entry.target);
+  });
+});
+$$('[data-count]').forEach(element => observer.observe(element));
+
+/* ===================== PARTIKEL ===================== */
+const canvas = $('#particles');
+const context = canvas.getContext('2d');
+let dots = [];
+const mouse = { x: -999, y: -999 };
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const amount = Math.min(80, Math.floor(window.innerWidth / 15));
+  dots = Array.from({ length: amount }, () => ({
+    x: Math.random() * canvas.width,
+    y: Math.random() * canvas.height,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: (Math.random() - 0.5) * 0.6,
+    size: Math.random() * 2.5 + 1
+  }));
+}
+
+function animateParticles() {
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  dots.forEach((dot, index) => {
+    dot.x += dot.vx;
+    dot.y += dot.vy;
+    if (dot.x < 0 || dot.x > canvas.width) dot.vx *= -1;
+    if (dot.y < 0 || dot.y > canvas.height) dot.vy *= -1;
+    context.fillStyle = 'rgba(140, 100, 255, 0.55)';
+    context.beginPath();
+    context.arc(dot.x, dot.y, dot.size, 0, Math.PI * 2);
+    context.fill();
+    // Garis penghubung antar titik dan ke arah kursor
+    [...dots.slice(index + 1), mouse].forEach(other => {
+      const distance = Math.hypot(dot.x - other.x, dot.y - other.y);
+      if (distance > 120) return;
+      context.strokeStyle = `rgba(140, 100, 255, ${0.3 * (1 - distance / 120)})`;
+      context.beginPath();
+      context.moveTo(dot.x, dot.y);
+      context.lineTo(other.x, other.y);
+      context.stroke();
+    });
+  });
+  if (!reduceMotion) requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('pointermove', event => {
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+});
+window.addEventListener('resize', resizeCanvas);
+
+/* ===================== SCROLL, MENU, RIPPLE ===================== */
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  $('#progress').style.width = (window.scrollY / max) * 100 + '%';
+  $('#header').classList.toggle('scrolled', window.scrollY > 10);
+});
+
+$('#menuBtn').addEventListener('click', () => $('#links').classList.toggle('open'));
+$$('#links a').forEach(link => {
+  link.addEventListener('click', () => $('#links').classList.remove('open'));
+});
+
+document.addEventListener('pointerdown', event => {
+  const button = event.target.closest('.btn');
+  if (!button) return;
+  const box = button.getBoundingClientRect();
+  const size = Math.max(box.width, box.height);
+  const ripple = document.createElement('span');
+  ripple.className = 'ripple';
+  ripple.style.width = ripple.style.height = size + 'px';
+  ripple.style.left = event.clientX - box.left - size / 2 + 'px';
+  ripple.style.top = event.clientY - box.top - size / 2 + 'px';
+  button.appendChild(ripple);
+  setTimeout(() => ripple.remove(), 600);
+});
+
+/* ===================== MULAI ===================== */
+renderChips();
+renderGrid();
+renderCart();
+showFeatured();
+resizeCanvas();
+animateParticles();
+if (reduceMotion) {
+  $('#typing').textContent = words[0];
+} else {
+  type();
+}
+
+/* ===================== TOMBOL SUARA & TEMA ===================== */
+$('#soundBtn').addEventListener('click', () => {
+  soundOn = !soundOn;
+  $('#soundBtn').textContent = soundOn ? '🔊' : '🔇';
+  melody([523, 784]);
+});
+$('#themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const current = root.dataset.theme || (systemDark ? 'dark' : 'light');
+  root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+  beep(660);
+});
+
+/* ===================== WISHLIST, HARGA, BANDINGKAN ===================== */
+$('#price').addEventListener('input', event => {
+  maxPrice = Number(event.target.value);
+  $('#priceLabel').textContent = rupiah(maxPrice);
+  renderGrid();
+});
+$('#wishFilter').addEventListener('click', () => {
+  onlyWish = !onlyWish;
+  $('#wishFilter').classList.toggle('active', onlyWish);
+  renderGrid();
+});
+
+function updateCompareBar() {
+  $('#compareText').textContent = `${compare.size} akun dipilih`;
+  $('#compareBar').classList.toggle('show', compare.size > 0);
+}
+
+document.addEventListener('click', event => {
+  const heart = event.target.closest('[data-wish]');
+  const pick = event.target.closest('[data-compare]');
+  if (heart) {
+    const id = Number(heart.dataset.wish);
+    wishlist.has(id) ? wishlist.delete(id) : wishlist.add(id);
+    beep(wishlist.has(id) ? 880 : 330);
+    renderGrid();
+  }
+  if (pick) {
+    const id = Number(pick.dataset.compare);
+    if (compare.has(id)) {
+      compare.delete(id);
+    } else if (compare.size >= 3) {
+      toast('Maksimal 3 akun untuk dibandingkan');
+      return;
+    } else {
+      compare.add(id);
+    }
+    renderGrid();
+    updateCompareBar();
+  }
+});
+
+$('#compareClear').addEventListener('click', () => {
+  compare.clear();
+  renderGrid();
+  updateCompareBar();
+});
+
+$('#compareOpen').addEventListener('click', () => {
+  if (compare.size < 2) {
+    toast('Pilih minimal 2 akun');
+    return;
+  }
+  const list = accounts.filter(item => compare.has(item.id));
+  const cheapest = Math.min(...list.map(item => item.price));
+  const row = (label, render) => `<tr><th>${label}</th>${list.map(item => `<td>${render(item)}</td>`).join('')}</tr>`;
+  $('#modalContent').innerHTML = `<div class="table-wrap"><table>
+    ${row('Akun', item => `${item.icon} <strong>${item.name}</strong>`)}
+    ${row('Game', item => item.game)}
+    ${row('Harga', item => `<span class="${item.price === cheapest ? 'best' : ''}">${rupiah(item.price)}</span>`)}
+    ${row('Kelas', item => item.rarity)}
+    ${row('Isi', item => item.details.join('<br>'))}
+    ${row('', item => `<button class="btn" data-add="${item.id}">Ambil</button>`)}
+  </table></div>`;
+  $('#modal').classList.add('show', 'wide');
+  $('#overlay').classList.add('show');
+});
+document.addEventListener('click', event => {
+  if (event.target.closest('[data-detail]')) $('#modal').classList.remove('wide');
+});
+
+/* ===================== CAROUSEL 3D ===================== */
+const stars = accounts.filter(item => item.rarity === 'Legendary');
+const angle = 360 / stars.length;
+const radius = Math.max(220, Math.round(100 / Math.tan(Math.PI / stars.length)) + 40);
+let turn = 0;
+let dragStart = null;
+
+$('#rotor').innerHTML = stars.map((item, index) => `
+  <div class="slide3d" data-slide="${item.id}" style="background:${gradient(item.colors)};transform:rotateY(${index * angle}deg) translateZ(${radius}px)">
+    <b>${item.icon}</b>
+    <strong>${item.name}</strong>
+    <span>${rupiah(item.price)}</span>
+  </div>
+`).join('');
+
+function rotate(step) {
+  turn += step;
+  $('#rotor').style.transform = `translateZ(-${radius}px) rotateY(${-turn * angle}deg)`;
+}
+$('#prev').addEventListener('click', () => { rotate(-1); beep(440); });
+$('#next').addEventListener('click', () => { rotate(1); beep(587); });
+$('#carousel').addEventListener('pointerdown', event => {
+  dragStart = event.clientX;
+});
+$('#carousel').addEventListener('pointerup', event => {
+  if (dragStart === null) return;
+  const distance = event.clientX - dragStart;
+  dragStart = null;
+  if (Math.abs(distance) > 40) {
+    rotate(distance < 0 ? 1 : -1);
+    return;
+  }
+  const slide = event.target.closest('[data-slide]');
+  if (slide) {
+    $('#modal').classList.remove('wide');
+    openModal(Number(slide.dataset.slide));
+  }
+});
+setInterval(() => {
+  if (!reduceMotion && !$('#carousel').matches(':hover')) rotate(1);
+}, 3500);
+rotate(0);
+
+/* ===================== KUIS ===================== */
+const questions = [
+  { key: 'game', title: 'Kamu paling sering main apa?', options: [['Mobile Legends', 'Mobile Legends'], ['Free Fire', 'Free Fire'], ['PUBG Mobile', 'PUBG Mobile'], ['Genshin Impact', 'Genshin Impact']] },
+  { key: 'budget', title: 'Budget maksimal kamu?', options: [['Rp150.000', 150000], ['Rp400.000', 400000], ['Rp900.000', 900000], ['Rp1.500.000', 1500000]] },
+  { key: 'style', title: 'Kamu cari yang seperti apa?', options: [['Paling hemat', 'cheap'], ['Paling lengkap dalam budget', 'rich']] }
+];
+let step = 0;
+let answers = {};
+
+function renderQuiz() {
+  $('#quizMeter').style.width = (step / questions.length) * 100 + '%';
+  if (step < questions.length) {
+    const question = questions[step];
+    $('#quizBox').innerHTML = `<h3>${question.title}</h3><div class="options">
+      ${question.options.map(([label], index) => `<button class="option" data-answer="${index}" style="animation-delay:${index * 0.08}s">${label}</button>`).join('')}
+    </div>`;
+    return;
+  }
+  const matches = accounts
+    .filter(item => item.game === answers.game && item.price <= answers.budget)
+    .sort((a, b) => answers.style === 'cheap' ? a.price - b.price : b.price - a.price);
+  const found = matches[0];
+  $('#quizBox').innerHTML = found
+    ? `<h3>${found.icon} ${found.name}</h3>
+       <p>${found.details.join(', ')}</p>
+       <div class="price">${rupiah(found.price)}</div>
+       <button class="btn" data-add="${found.id}">+ Keranjang</button>
+       <button class="btn ghost" id="again">Ulangi kuis</button>`
+    : `<h3>Belum ada yang pas</h3><p>Coba naikkan budget atau pilih game lain.</p><br><button class="btn ghost" id="again">Ulangi kuis</button>`;
+  melody([523, 659, 784, 1047]);
+}
+$('#quizBox').addEventListener('click', event => {
+  const option = event.target.closest('[data-answer]');
+  if (option) {
+    const question = questions[step];
+    answers[question.key] = question.options[Number(option.dataset.answer)][1];
+    step++;
+    beep(500 + step * 90);
+    renderQuiz();
+  }
+  if (event.target.closest('#again')) {
+    step = 0;
+    answers = {};
+    renderQuiz();
+  }
+});
+renderQuiz();
+
+/* ===================== MINI GAME ===================== */
+let score = 0;
+let best = 0;
+let timeLeft = 20;
+let spawner;
+let clock;
+
+function spawnGem() {
+  const arena = $('#arena');
+  const gem = document.createElement('button');
+  const bomb = Math.random() < 0.22;
+  gem.className = 'gem';
+  gem.textContent = bomb ? '💣' : '💎';
+  gem.setAttribute('aria-label', bomb ? 'Bom' : 'Permata');
+  gem.style.left = Math.random() * (arena.clientWidth - 60) + 'px';
+  gem.style.top = Math.random() * (arena.clientHeight - 60) + 'px';
+  gem.addEventListener('pointerdown', () => {
+    const points = bomb ? -3 : 1;
+    score = Math.max(0, score + points);
+    $('#score').textContent = score;
+    const label = document.createElement('span');
+    label.className = 'float-score';
+    label.textContent = points > 0 ? '+1' : '-3';
+    label.style.left = gem.style.left;
+    label.style.top = gem.style.top;
+    arena.appendChild(label);
+    setTimeout(() => label.remove(), 700);
+    beep(bomb ? 120 : 900);
+    gem.remove();
+  });
+  arena.appendChild(gem);
+  setTimeout(() => gem.remove(), 1100);
+}
+
+function endGame() {
+  clearInterval(spawner);
+  clearInterval(clock);
+  best = Math.max(best, score);
+  $('#best').textContent = best;
+  $$('.gem').forEach(gem => gem.remove());
+  $('#startGame').hidden = false;
+  $('#startGame').textContent = 'Main lagi';
+  toast(`Selesai! Skor kamu ${score}`);
+  burst();
+}
+
+$('#startGame').addEventListener('click', () => {
+  score = 0;
+  timeLeft = 20;
+  $('#score').textContent = score;
+  $('#time').textContent = timeLeft;
+  $('#startGame').hidden = true;
+  spawner = setInterval(spawnGem, 520);
+  clock = setInterval(() => {
+    timeLeft--;
+    $('#time').textContent = timeLeft;
+    if (timeLeft <= 0) endGame();
+  }, 1000);
+});
+
+/* ===================== PANDUAN ===================== */
+const guides = {
+  'Mobile Legends': ['Apakah akun Moonton dan semua tautan sosial bisa dipindahkan?', 'Berapa skin permanen, bukan skin percobaan?', 'Apakah ada riwayat banned atau penalti?', 'Minta rekaman layar koleksi terbaru.'],
+  'Free Fire': ['Login akun terhubung ke mana saja?', 'Skin senjata mana yang sudah upgrade penuh?', 'Apakah ada bundle yang masa berlakunya terbatas?', 'Minta rekaman layar isi vault.'],
+  'PUBG Mobile': ['Apakah semua metode login bisa dilepas?', 'Set mythic mana yang permanen?', 'Berapa sisa kartu ganti nama?', 'Cek riwayat penalti akun.'],
+  'Genshin Impact': ['Apakah email HoYoverse bisa diganti?', 'Server akunnya apa?', 'Karakter dan senjata bintang 5 apa saja?', 'Apakah ada akun konsol yang masih terhubung?']
+};
+function showGuide(game) {
+  $('#tabs').innerHTML = Object.keys(guides)
+    .map(name => `<button class="tab" role="tab" aria-selected="${name === game}" data-tab="${name}">${name}</button>`)
+    .join('');
+  $('#guide').innerHTML = `<div class="guide"><ul>${guides[game].map(text => `<li>${text}</li>`).join('')}</ul></div>`;
+}
+$('#tabs').addEventListener('click', event => {
+  const tab = event.target.closest('[data-tab]');
+  if (!tab) return;
+  showGuide(tab.dataset.tab);
+  beep(620);
+});
+showGuide('Mobile Legends');
+
+/* ===================== CHECKLIST ===================== */
+const safety = ['Ganti email akun ke email milikmu', 'Ganti password email dan akun game', 'Aktifkan verifikasi dua langkah', 'Keluarkan semua perangkat lama', 'Lepas tautan media sosial pemilik lama', 'Simpan bukti transaksi dan chat'];
+$('#checklist').innerHTML = safety.map(text => `<label class="check"><input type="checkbox"><span>${text}</span></label>`).join('');
+$('#checklist').addEventListener('change', () => {
+  const done = $$('#checklist input:checked').length;
+  $('#safeMeter').style.width = (done / safety.length) * 100 + '%';
+  $('#safeStatus').textContent = done === safety.length ? 'Semua langkah selesai.' : `${done} dari ${safety.length} langkah selesai`;
+  beep(400 + done * 80);
+  if (done === safety.length) burst();
+});
+
+/* ===================== TITIP JUAL ===================== */
+$('#sellSend').addEventListener('click', () => {
+  const ids = ['#sellName', '#sellPrice', '#sellRank', '#sellInfo'];
+  ids.forEach(id => $(id).classList.remove('bad'));
+  const empty = ids.filter(id => !$(id).value.trim());
+  if (empty.length) {
+    empty.forEach(id => $(id).classList.add('bad'));
+    toast('Lengkapi kolom yang ditandai');
+    return;
+  }
+  const message = [
+    'Halo Finz Store, saya mau titip jual akun.',
+    `Nama: ${$('#sellName').value}`,
+    `Game: ${$('#sellGame').value}`,
+    `Harga: ${rupiah(Number($('#sellPrice').value))}`,
+    `Rank/level: ${$('#sellRank').value}`,
+    `Isi: ${$('#sellInfo').value}`
+  ].join('\n');
+  window.open(`https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(message)}`, '_blank');
+});
+
+/* ===================== KEMBANG API ===================== */
+const sky = $('#fireworks');
+const paint = sky.getContext('2d');
+let sparks = [];
+let running = false;
+
+function burst() {
+  if (reduceMotion) return;
+  sky.width = window.innerWidth;
+  sky.height = window.innerHeight;
+  const colors = ['#ffc53d', '#ff4d9d', '#35e0ff', '#7d52ff'];
+  for (let b = 0; b < 4; b++) {
+    const x = sky.width * (0.15 + Math.random() * 0.7);
+    const y = sky.height * (0.15 + Math.random() * 0.45);
+    for (let i = 0; i < 46; i++) {
+      const direction = (Math.PI * 2 * i) / 46;
+      const speed = 2 + Math.random() * 3.5;
+      sparks.push({ x, y, vx: Math.cos(direction) * speed, vy: Math.sin(direction) * speed, life: 1, color: colors[b] });
+    }
+  }
+  melody([392, 523, 659]);
+  if (!running) drawSparks();
+}
+function drawSparks() {
+  running = true;
+  paint.clearRect(0, 0, sky.width, sky.height);
+  sparks.forEach(spark => {
+    spark.x += spark.vx;
+    spark.y += spark.vy;
+    spark.vy += 0.06;
+    spark.life -= 0.014;
+    paint.globalAlpha = Math.max(spark.life, 0);
+    paint.fillStyle = spark.color;
+    paint.beginPath();
+    paint.arc(spark.x, spark.y, 3, 0, Math.PI * 2);
+    paint.fill();
+  });
+  sparks = sparks.filter(spark => spark.life > 0);
+  if (sparks.length) {
+    requestAnimationFrame(drawSparks);
+  } else {
+    running = false;
+    paint.clearRect(0, 0, sky.width, sky.height);
+  }
+}
+$('#checkout').addEventListener('click', () => {
+  if (cart.length) burst();
+});
+
+/* ===================== JEJAK KURSOR & KE ATAS ===================== */
+let lastSpark = 0;
+window.addEventListener('pointermove', event => {
+  if (reduceMotion || event.pointerType !== 'mouse' || Date.now() - lastSpark < 45) return;
+  lastSpark = Date.now();
+  const dot = document.createElement('div');
+  dot.className = 'spark';
+  dot.style.left = event.clientX + 'px';
+  dot.style.top = event.clientY + 'px';
+  document.body.appendChild(dot);
+  setTimeout(() => dot.remove(), 600);
+});
+window.addEventListener('scroll', () => {
+  $('#toTop').classList.toggle('show', window.scrollY > 700);
+});
+$('#toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ===================== KARTU MEMORI ===================== */
+const symbols = ['👑', '⚔️', '🔥', '🎯', '🪂', '💎', '🐉', '🌟'];
+let opened = [];
+let moves = 0;
+let pairs = 0;
+let round = 0;
+
+function shuffleList(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function newMemory() {
+  round++;
+  opened = [];
+  moves = 0;
+  pairs = 0;
+  $('#moves').textContent = moves;
+  $('#pairs').textContent = pairs;
+  $('#memory').innerHTML = shuffleList([...symbols, ...symbols]).map((symbol, index) => `
+    <button class="tile" data-symbol="${symbol}" aria-label="Kartu ${index + 1}">
+      <span class="front">?</span>
+      <span class="rear">${symbol}</span>
+    </button>
+  `).join('');
+}
+$('#memory').addEventListener('click', event => {
+  const tile = event.target.closest('.tile');
+  if (!tile || opened.length === 2 || tile.classList.contains('flipped')) return;
+  tile.classList.add('flipped');
+  opened.push(tile);
+  beep(600);
+  if (opened.length < 2) return;
+  moves++;
+  $('#moves').textContent = moves;
+  const [first, second] = opened;
+  if (first.dataset.symbol === second.dataset.symbol) {
+    first.classList.add('matched');
+    second.classList.add('matched');
+    opened = [];
+    pairs++;
+    $('#pairs').textContent = pairs;
+    melody([659, 988]);
+    if (pairs === symbols.length) {
+      toast(`Semua pasangan ketemu dalam ${moves} langkah`);
+      burst();
+    }
+    return;
+  }
+  const currentRound = round;
+  setTimeout(() => {
+    if (currentRound !== round) return;
+    first.classList.remove('flipped');
+    second.classList.remove('flipped');
+    opened = [];
+  }, 800);
+});
+$('#shuffle').addEventListener('click', newMemory);
+newMemory();
+
+/* ===================== GRAFIK HARGA ===================== */
+let metric = 'average';
+
+function priceStats() {
+  const games = [...new Set(accounts.map(item => item.game))];
+  return games.map(game => {
+    const prices = accounts.filter(item => item.game === game).map(item => item.price);
+    return {
+      game,
+      count: prices.length,
+      average: Math.round(prices.reduce((sum, price) => sum + price, 0) / prices.length),
+      lowest: Math.min(...prices),
+      highest: Math.max(...prices)
+    };
+  });
+}
+function renderChart() {
+  const data = priceStats();
+  const top = Math.max(...data.map(row => row[metric]));
+  $('#chart').innerHTML = data.map(row => `
+    <div class="chart-row">
+      <strong>${row.game}</strong>
+      <div class="track"><div class="fill" data-width="${(row[metric] / top) * 100}"></div></div>
+      <small>${rupiah(row[metric])} dari ${row.count} akun</small>
+    </div>
+  `).join('');
+  setTimeout(() => {
+    $$('.fill').forEach(fill => {
+      fill.style.width = fill.dataset.width + '%';
+    });
+  }, 60);
+}
+$('#chartSwitch').addEventListener('click', event => {
+  const button = event.target.closest('[data-metric]');
+  if (!button) return;
+  metric = button.dataset.metric;
+  $$('#chartSwitch .chip').forEach(chip => chip.classList.toggle('active', chip === button));
+  renderChart();
+  beep(540);
+});
+new IntersectionObserver((entries, watcher) => {
+  if (!entries[0].isIntersecting) return;
+  renderChart();
+  watcher.disconnect();
+}).observe($('#chart'));
+
+/* ===================== KAMUS ===================== */
+const glossary = [
+  ['Rekber', 'Rekening bersama. Pihak ketiga menahan uang sampai barang diterima.'],
+  ['Hackback', 'Akun diambil kembali oleh pemilik lama setelah dijual.'],
+  ['Unbind', 'Melepas tautan login dari akun game.'],
+  ['First hand', 'Akun dijual oleh pembuat pertamanya.'],
+  ['Smurf', 'Akun kedua milik pemain yang sudah berpengalaman.'],
+  ['Reroll', 'Akun baru yang diulang sampai dapat karakter bagus.'],
+  ['Nego', 'Tawar menawar harga.'],
+  ['COD', 'Transaksi dengan bertemu langsung.'],
+  ['Garansi', 'Janji penjual bila akun bermasalah. Tanyakan syarat dan lamanya.']
+];
+function renderTerms() {
+  const keyword = $('#termSearch').value.trim().toLowerCase();
+  const list = glossary.filter(([term, meaning]) => (term + ' ' + meaning).toLowerCase().includes(keyword));
+  $('#terms').innerHTML = list.length
+    ? list.map(([term, meaning], index) => `<div class="term" style="animation-delay:${index * 0.05}s"><h3>${term}</h3><p>${meaning}</p></div>`).join('')
+    : '<p>Istilah tidak ditemukan.</p>';
+}
+$('#termSearch').addEventListener('input', renderTerms);
+renderTerms();
+
+/* ===================== TERAKHIR DILIHAT ===================== */
+let recentIds = [];
+
+function renderRecent() {
+  const list = recentIds.map(id => accounts.find(item => item.id === id));
+  $('#recent').innerHTML = list.length
+    ? list.map(item => `
+      <button class="recent-card" data-detail="${item.id}" style="background:${gradient(item.colors)}">
+        <b>${item.icon}</b>
+        <strong>${item.name}</strong>
+        <span>${rupiah(item.price)}</span>
+      </button>
+    `).join('')
+    : '<p class="recent-empty">Belum ada. Tekan "Detail" di salah satu akun.</p>';
+}
+function remember(id) {
+  recentIds = [id, ...recentIds.filter(other => other !== id)].slice(0, 6);
+  renderRecent();
+}
+document.addEventListener('click', event => {
+  const detail = event.target.closest('[data-detail]');
+  if (detail) remember(Number(detail.dataset.detail));
+});
+$('#clearRecent').addEventListener('click', () => {
+  recentIds = [];
+  renderRecent();
+});
+$('#randomPick').addEventListener('click', () => {
+  const item = accounts[Math.floor(Math.random() * accounts.length)];
+  $('#modal').classList.remove('wide');
+  openModal(item.id);
+  remember(item.id);
+  melody([440, 554, 659]);
+});
+renderRecent();
+
+/* ===================== GARIS JUDUL ===================== */
+const titleWatcher = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('seen');
+  });
+});
+$$('h2').forEach(title => titleWatcher.observe(title));
+
+/* ===================== PINTASAN KEYBOARD ===================== */
+document.addEventListener('keydown', event => {
+  const typing = event.target.closest('input, textarea, select');
+  if (typing || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.key === '/') {
+    event.preventDefault();
+    $('#search').scrollIntoView({ block: 'center' });
+    $('#search').focus();
+  }
+  if (event.key === 'ArrowLeft') {
+    rotate(-1);
+  }
+  if (event.key === 'ArrowRight') {
+    rotate(1);
+  }
+});
+</script>
+</body>
+</html>
